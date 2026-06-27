@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskMate</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2ea7d6">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Kiri -->
+        <div class="left-panel">
+            <h1>TaskMate</h1>
+
+            <form id="taskForm">
+                <input type="text" id="judul"
+                    placeholder="Judul Tugas" required>
+
+                <textarea id="deskripsi" placeholder="Deskripsi Tugas (Opsional)" rows="3"></textarea>
+
+                <select id="category_id" required>
+                    <option value="">Pilih Kategori</option>
+                </select>
+
+                <select id="mata_kuliah_id" required>
+                    <option value="">Pilih Mata Kuliah</option>
+                </select>
+
+                <select id="prioritas">
+                    <option value="Normal">Normal</option>
+                    <option value="Tinggi">Tinggi</option>
+                    <option value="Rendah">Rendah</option>
+                </select>
+
+                <input type="date" id="deadline" required>
+
+                <button type="submit">
+                    Tambah Tugas
+                </button>
+            </form>
+        </div>
+
+        <!-- Kanan -->
+        <div class="right-panel">
+            <h2>Daftar Tugas</h2>
+            
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="Cari Tugas...">
+                <select id="filterCategory">
+                    <option value="">Semua Kategori</option>
+                </select>
+                <select id="filterStatus">
+                    <option value="">Semua Status</option>
+                    <option value="Belum Selesai">Belum Selesai</option>
+                    <option value="Selesai">Selesai</option>
+                </select>
+                <button onclick="getTasks()">Filter</button>
+            </div>
+
+            <div id="loading" style="display:none; text-align:center; margin: 20px 0;">Memuat tugas...</div>
+            <div id="error" style="display:none; color:red; text-align:center; margin: 20px 0;">Terjadi kesalahan.</div>
+
+            <div id="taskList"></div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
